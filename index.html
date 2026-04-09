@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Guessing Game</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <!-- Settings/Header -->
+        <header>
+            <div class="stats">
+                <div class="stat-pill">Attempts: <span id="current-attempts">0</span></div>
+                <div class="stat-pill best-score">Best: <span id="best-score">-</span></div>
+            </div>
+            <h1>Number<br><span>Guesser</span></h1>
+            <p>I'm thinking of a number...</p>
+        </header>
+
+        <!-- Greeting Screen -->
+        <div id="greet-screen" class="screen view-active">
+            <h1 class="arcade-title">WELCOME TO OUR<br>GUESSING GAME CENTER</h1>
+            <p class="blink-text">&gt;&gt;&gt; INSERT COIN TO PLAY &lt;&lt;&lt;</p>
+            <button class="arcade-btn" onclick="switchScreen('setup')">PRESS START</button>
+        </div>
+
+        <!-- Difficulty Selection (Before Game Starts) -->
+        <div id="setup-screen" class="screen hidden">
+            <h3>Select Difficulty</h3>
+            <div class="difficulty-options">
+                <button class="diff-btn" onclick="startGame(10)">1 - 10</button>
+                <button class="diff-btn" onclick="startGame(50)">1 - 50</button>
+                <button class="diff-btn" onclick="startGame(100)">1 - 100</button>
+            </div>
+        </div>
+
+        <!-- Main Game Play Area -->
+        <div id="game-screen" class="screen hidden">
+            <h3 id="range-text">Guess between 1 and 10</h3>
+            
+            <div class="input-group">
+                <input type="number" id="guess-input" placeholder="0" min="1" step="1">
+                <button id="guess-btn" onclick="checkGuess()">GUESS</button>
+            </div>
+
+            <!-- Feedback Area -->
+            <div id="feedback-area" class="feedback-badge neutral">
+                Make your first guess!
+            </div>
+
+            <div class="action-footer">
+                <button class="reset-btn" onclick="resetGame()">Restart Game</button>
+            </div>
+        </div>
+        
+        <!-- Win Screen -->
+        <div id="win-screen" class="screen hidden">
+            <h2 class="win-title">YOU WON! 🎉</h2>
+            <p id="win-message">You guessed the number in 5 attempts!</p>
+            <button class="diff-btn pulse-btn" onclick="resetGame()">Play Again</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
